@@ -15,6 +15,30 @@ Installed as symlinks in `~/.local/bin` by `./install.sh`.
 
 Tests: `python3 tests/test_tools.py` (also passes with `/usr/bin/python3` 3.9).
 
+## Example AGENTS.md and where to place it
+
+The repo includes example instruction files under `instructions/`:
+
+- **Global instructions:** `instructions/AGENTS.md` → place/merge at
+  `~/.freehand/AGENTS.md`. Freehand injects it into every new session as
+  `<user_instructions>` (before the project instructions).
+- **Global skill:** `instructions/skills/freehand-tools/SKILL.md` → place at
+  `~/.freehand/skills/freehand-tools/SKILL.md`. Every session lists its name and
+  description under `<skills>`.
+- **Project-only alternative:** copy `instructions/AGENTS.md` to the project's
+  `AGENTS.md` or `CLAUDE.md` (loaded for trusted folders), and/or put the skill at
+  `<repo>/.agents/skills/freehand-tools/SKILL.md` or
+  `<repo>/.freehand/skills/freehand-tools/SKILL.md`.
+
+One command to install the global files (merges into an existing
+`~/.freehand/AGENTS.md` with a timestamped backup):
+
+```sh
+./install-instructions.sh
+```
+
+(`FREEHAND_HOME` overrides `~/.freehand` if you use a custom Freehand home.)
+
 ## How the next Freehand session learns about these tools
 
 - `~/.freehand/AGENTS.md` (global user instructions) contains a short paragraph naming all `fh-*` commands and how to get help. Freehand injects it into every new session as `<user_instructions>` (verified with `freehand.session.context_block`).
