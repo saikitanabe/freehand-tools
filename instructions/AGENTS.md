@@ -2,7 +2,7 @@
 
 These small CLIs are installed in `~/.local/bin` (source: `~/Documents/sources-test/freehand-tools/`). Prefer them over ad-hoc shell/Python when they fit:
 
-- `fh-ctx` — inspect/validate/trim the current transcript (`fh-ctx list`, `fh-ctx trim IDX --summary ...`); auto-discovers the active session.
+- `fh-ctx` — inspect/validate/trim the current transcript (`fh-ctx list`, `fh-ctx trim IDX --summary ...`); auto-discovers the active session (also from subdirectories).
 - `fh-edit` — safe exact-string edits (`fh-edit replace FILE --old ... --new ...`) and unified patches (`fh-edit patch`).
 - `fh-read` / `fh-grep` — bounded numbered file reads and capped search results.
 - `fh-image` — attach a local image to the transcript as `input_image` (use this instead of hand-writing base64 JSON).

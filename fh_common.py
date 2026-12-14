@@ -64,14 +64,23 @@ def sessions_for_cwd(cwd: str | None = None) -> list[Path]:
 
 
 def find_session(cwd: str | None = None) -> Path | None:
-    """Pick the active session (lock held) or the newest one for this directory."""
-    candidates = sessions_for_cwd(cwd)
-    if not candidates:
-        return None
+    """Pick the active session (lock held) or the newest one for cwd or an ancestor dir."""
+    here = os.path.abspath(cwd or os.getcwd())
+    exact = sessions_for_cwd(here)
+    candidates = list(exact)
+    seen = {d.name for d in candidates}
+    for parent in Path(here).parents:
+        for d in sessions_for_cwd(str(parent)):
+            if d.name not in seen:
+                candidates.append(d)
+                seen.add(d.name)
     for d in candidates:
         if session_lock_held(d) and (d / "transcript.json").exists():
             return d
-    for d in candidates:
+    for d in exact:
+        if (d / "transcript.json").exists():
+            return d
+    for d in candidates[len(exact):]:
         if (d / "transcript.json").exists():
             return d
     return None

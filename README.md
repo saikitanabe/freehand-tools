@@ -5,7 +5,7 @@ Installed as symlinks in `~/.local/bin` by `./install.sh`.
 
 | Tool | What it does |
 | --- | --- |
-| `fh-ctx` | Inspect / validate / safely edit the current Freehand transcript (`list`, `show`, `trim`, `clear-reasoning`, `drop`, `validate`). Discovers the active session by cwd + session lock; `--session ID|DIR` or `--transcript FILE` override. Every edit writes `transcript.json.fh-ctx.bak` first. |
+| `fh-ctx` | Inspect / validate / safely edit the current Freehand transcript (`list`, `show`, `trim`, `clear-reasoning`, `drop`, `validate`). Discovers the active session by cwd or nearest ancestor dir + session lock; `--session ID|DIR` or `--transcript FILE` override. Every edit writes `transcript.json.fh-ctx.bak` first. |
 | `fh-edit` | `fh-edit replace FILE --old ... --new ...` exact-string edits (unique by default, `--all`, `--old-file`/`--new-file`, `--dry-run`, compact diff, atomic write preserving mode) and `fh-edit patch [FILE]` unified diffs via `git apply` (stdin by default, `--dir`, `-p/--strip`, `--reverse`, `--dry-run`). |
 | `fh-read` | `fh-read FILE [-n OFFSET] [-l LIMIT] [--all] [--max-width N]` — numbered, bounded file reads; rejects binaries. |
 | `fh-grep` | `fh-grep PATTERN [PATHS...] [-i] [-F] [--files-only] [--max-matches N] [--glob G] [--hidden] [--all]` — bounded search (ripgrep if available, Python fallback), skips `node_modules`/build dirs unless `--all`. |

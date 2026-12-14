@@ -8,7 +8,7 @@ All commands are in `~/.local/bin` (also at `~/Documents/sources-test/freehand-t
 They are Python 3.9+ stdlib-only. Run `<tool> --help` for full flags.
 
 ## fh-ctx — transcript inspector/pruner
-Auto-discovers the active Freehand session for the cwd (prefers the session whose turn lock is held). Override with `--session <id|dir>` or `--transcript <file>`.
+Auto-discovers the active Freehand session for the cwd or nearest ancestor dir (prefers the session whose turn lock is held). Override with `--session <id|dir>` or `--transcript <file>`.
 - `fh-ctx list [--start N --end N] [--preview N]` — index, role, kind, chars, ~tokens, preview.
 - `fh-ctx show IDX [--raw]` — one item as JSON (image data URIs redacted unless `--raw`).
 - `fh-ctx trim IDX [--keep-head 300 --keep-tail 300] [--summary TEXT]` — shrink a tool/text item.

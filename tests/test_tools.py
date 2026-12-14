@@ -73,6 +73,12 @@ def test_ctx_list_trim_validate_and_discovery():
         assert "      2 tool" in r.stdout or "   2 tool" in r.stdout, r.stdout
         assert "~" in r.stdout and "done result" in r.stdout
 
+        # discovery from a subdirectory falls back to the ancestor project session
+        sub = project / "sub" / "dir"
+        sub.mkdir(parents=True)
+        r = run("fh-ctx", "list", env=env, cwd=sub)
+        assert r.returncode == 0 and "# session=20261214-000001-old" in r.stdout, (r.stdout, r.stderr)
+
         r = run("fh-ctx", "validate", env=env, cwd=project)
         assert r.returncode == 0 and "pairing is consistent" in r.stdout, (r.returncode, r.stdout, r.stderr)
 
